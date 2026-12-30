@@ -5,9 +5,21 @@ A small self-hosted link shortener built with Django.
     python -m venv .venv
     source .venv/bin/activate      # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
-    python manage.py migrate
-    python manage.py test
-    python manage.py runserver
+
+From the repository root, run this once to create your Git-ignored local key file.
+
+```sh
+python -c "from django.core.management.utils import get_random_secret_key; from pathlib import Path; Path('shortlink/.django-secret-key').open('x', encoding='utf-8').write(get_random_secret_key())"
+```
+
+Keep this file between terminal sessions. Django uses `DJANGO_SECRET_KEY` when
+provided and reads the local file in debug mode when the variable is unset.
+
+```sh
+python shortlink/manage.py migrate
+python shortlink/manage.py test
+python shortlink/manage.py runserver
+```
 
 Open http://127.0.0.1:8000 and create an account.
 
